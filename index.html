@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차병건 1등 과학 연구소</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 폰트 설정 (Inter 우선, 한글은 Noto Sans KR) */
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            /* 배경 이미지가 보이도록 body 배경은 단순한 단색으로 변경 */
+            background-color: #e0f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* 배경 이미지 및 오버레이 */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 화학 전문가 느낌의 배경 이미지 */
+            background-image: url('https://images.unsplash.com/photo-1574974636021-e50b0ef21f6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNjUyOXwwfDF8c2VhcmNofDE4fHxzY2llbmNlJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3Mzc1NjA0OTB8MA&ixlib=rb-4.0.3&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            /* 맑은 바다 느낌의 파란색 오버레이 (조정) */
+            background-color: rgba(0, 121, 145, 0.1); /* 더 푸른 톤, 10% */
+            background-blend-mode: multiply; /* 블렌드 모드 변경 (이미지 강조) */
+            z-index: -1; /* 배경으로 */
+        }
+
+        /* 메인 컨테이너 */
+        .main-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            /* 반투명 흰색 배경 (배경 이미지가 비치도록) */
+            background-color: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px); /* 배경 블러 효과 */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 헤더 (제목) */
+        .header {
+            padding: 2rem;
+            text-align: center;
+            /* 바다 느낌의 그라데이션 (연하게 수정됨) */
+            background: linear-gradient(135deg, #4dd0e1, #80deea);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* 컨텐츠 영역 */
+        #content-area {
+            padding: 2rem;
+        }
+
+        /* 메뉴 버튼 파스텔 톤 */
+        .menu-button {
+            transition: all 0.3s ease;
+        }
+        .pastel-1 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+        .pastel-2 { background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); }
+        .pastel-3 { background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); }
+        .pastel-4 { background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%); }
+
+        /* 컨텐츠 섹션 (기본 숨김) */
+        .content-section {
+            display: none;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* 홈 섹션만 처음에 보이도록 */
+        #home {
+            display: block;
+            background-color: transparent; /* 홈은 배경 없음 */
+            padding: 0;
+            margin-top: 0;
+        }
+
+        /* 페이드인 애니메이션 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 프로필 섹션의 이미지와 텍스트를 위한 그리드 */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr; /* 모바일: 한 줄 */
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+        @media (min-width: 768px) { /* md 이상 화면: 2열 */
+            .profile-content {
+                grid-template-columns: 2fr 1.5fr; /* 텍스트 2, 이미지 1.5 비율 */
+            }
+        }
+        .profile-img-container {
+            width: 100%; /* 부모 컨테이너에 맞춤 */
+            height: auto;
+            border-radius: 12px; /* 사각형 이미지 */
+            overflow: hidden;
+            border: 3px solid #00BFFF; /* 1등 과학 색상과 유사하게 */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background-color: #ffffff; /* 흰색 배경 */
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: auto;
+            display: block; /* 이미지 하단 여백 제거 */
+        }
+        @media (min-width: 768px) { /* md 이상 화면에서 이미지 우측 배치 */
+            .profile-img-container {
+                order: 2; /* 두 번째 컬럼으로 이동 */
+            }
+            .profile-text {
+                order: 1; /* 첫 번째 컬럼으로 이동 */
+            }
+        }
+        
+        /* [처음으로] 버튼 스타일 */
+        .back-button {
+            display: inline-block; /* 버튼 크기 내용에 맞게 */
+            margin-top: 1.5rem; /* 6 * 0.25rem = 24px */
+            padding: 0.5rem 1.5rem; /* 8px 24px */
+            background-color: #06b6d4; /* Tailwind cyan-600 */
+            color: white;
+            font-weight: bold;
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow */
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: #0891b2; /* Tailwind cyan-700 */
+        }
+
+        /* [영상 보기] 버튼 스타일 */
+        .video-link-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.75rem 2rem;
+            background-color: #1E90FF; /* '1등 과학'과 동일한 파란색 */
+            color: white;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .video-link-button:hover {
+            background-color: #1c80e3;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 배경 오버레이 -->
+    <div class="background-overlay"></div>
+
+    <!-- 메인 컨테이너 -->
+    <div class="main-container">
+        <!-- 헤더 -->
+        <header class="header">
+            <!-- 큰 제목 (text-white) -->
+            <h1 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+                <!-- 차병건 (흰색) -->
+                <span class="text-2xl md:text-3xl">차병건</span>
+                <!-- 1등 과학 (진한 파란색: #1E90FF) -->
+                <span class="text-4xl md:text-5xl mx-2" style="color: #1E90FF;">1등 과학</span>
+                <!-- 연구소 (흰색) -->
+                <span class="text-2xl md:text-3xl">연구소</span>
+            </h1>
+            <!-- 작은 제목 (흰색) -->
+            <h2 class="text-lg md:text-xl font-bold mt-3" style="color: #FFFFFF;">
+                메가스터디 러셀 수능화학
+            </h2>
+        </header>
+
+        <!-- 컨텐츠 영역 (메뉴 및 섹션) -->
+        <main id="content-area" class="p-6 md:p-8">
+            
+            <!-- 홈 (첫 화면) -->
+            <section id="home" class="content-section text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6">
+                    차병건T 수업 안내에 오신 것을 환영합니다.
+                </h3>
+                <p class="text-xl md:text-2xl font-bold text-blue-700 my-6 leading-tight">
+                    ‘2027학년도 수능 화학’의 모든 것
+                </p>
+                <p class="text-xl md:text-2xl font-semibold text-gray-700 leading-loose my-6">
+                    <span class="text-cyan-600 font-bold">[진짜 전문가의 수능화학]</span>
+                    <br> 여러분을 1등급으로 안내합니다.
+                </p>
+            </section>
+
+            <!-- 차병건T 프로필 (내용 및 이미지 추가됨) -->
+            <section id="profile" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">[차병건T 프로필]</h3>
+                
+                <div class="profile-content">
+                    <!-- 프로필 텍스트 -->
+                    <div class="profile-text text-gray-700 leading-relaxed">
+                        <strong class="text-lg text-gray-900 font-bold">차병건T</strong>
+                        <br> 연세대학교 대학원
+                        <br> 17년차 수능/내신 과학탐구 강사
+                        <br>
+                        <br> <strong class="text-gray-800">현) 메가스터디 러셀</strong>
+                        <br> <strong class="text-gray-800">현) 시대인재</strong>
+                        <br> <strong class="text-gray-800">현) 미래탐구</strong>
+                        <br> <strong class="text-gray-800">현) 대치이강</strong>
+                        <br>
+                        <br> 전) 대치다원
+                        <br> 전) 대구 다원MDS 수능화학
+                        <br> 전) 압구정 지니어스올이즈에듀 부원장
+                    </div>
+
+                    <!-- 프로필 사진 (요청하신 pstatic 링크로 수정) -->
+                    <div class="profile-img-container">
+                        <img src="https://search.pstatic.net/sunny/?src=https%3A%2F%2Fyt3.googleusercontent.com%2FZmxGWu-WRhEqPIu0m1RLLiQ7vdnvEv73qDkxXITDqcLSG1Zqe-MqQOL_m8OZmlIx_PneGsX1cmY%3Ds900-c-k-c0x00ffffff-no-rj&type=sc960_832" alt="차병건 선생님 프로필 사진">
+                    </div>
+                </div>
+
+                <!-- [처음으로] 버튼 추가 -->
+                <button onclick="showSection('home')" class="back-button">
+                    [처음으로]
+                </button>
+            </section>
+
+            <!-- Chemy CHA 수능 수업 안내 -->
+            <section id="class-info" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">[Chemy CHA 수능 수업 안내]</h3>
+                <p class="text-gray-700">
+                    여기에 수업 커리큘럼, 연간 일정 등이 들어갑니다.
+                    <br> 1. [정규반] 1등급 완성을 위한 정규 커리큘럼
+                    <br> 2. [특강반] 킬러 문항 정복을 위한 심화 특강
+                </p>
+                <!-- [처음으로] 버튼 추가 -->
+                <button onclick="showSection('home')" class="back-button">
+                    [처음으로]
+                </button>
+            </section>
+
+            <!-- 관리 SYSTEM -->
+            <section id="system" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">[관리 SYSTEM]</h3>
+                <p class="text-gray-700">
+                    여기에 학생 관리 시스템 (테스트, 질의응답, 클리닉 등) 내용이 들어갑니다.
+                    <br> - 매주 실전 모의고사 실시 및 성적 분석
+                    <br> - 1:1 맞춤형 질의응답 (온/오프라인)
+                    <br> - 성적 향상을 위한 특별 클리닉 운영
+                </p>
+                <!-- [처음으로] 버튼 추가 -->
+                <button onclick="showSection('home')" class="back-button">
+                    [처음으로]
+                </button>
+            </section>
+
+            <!-- 수업 소개 영상 (썸네일 + 링크 버튼으로 수정) -->
+            <section id="video" class="content-section">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">[수업 소개 영상]</h3>
+                
+                <!-- 썸네일 이미지 -->
+                <div class="w-full max-w-md mx-auto rounded-lg overflow-hidden shadow-lg border border-gray-200">
+                    <img src="https://i.ytimg.com/an_webp/mG8jO4pfDOw/mqdefault_6s.webp?du=3000&sqp=CJiZosgG&rs=AOn4CLBJ5w80ipGkxMNhnRNsZC5qyikUBA" alt="수업 소개 영상 썸네일" class="w-full">
+                </div>
+
+                <!-- [영상 보기] 버튼 -->
+                <div class="text-center">
+                    <a href="https://youtu.be/mG8jO4pfDOw?si=6vyDKaHYf5E2nFuH" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="video-link-button">
+                        [영상 보기]
+                    </a>
+                </div>
+
+                <!-- [처음으로] 버튼 추가 -->
+                <button onclick="showSection('home')" class="back-button block mx-auto">
+                    [처음으로]
+                </button>
+            </section>
+
+            <!-- 네비게이션 메뉴 (2x2 그리드, 파스텔톤, 진한 글씨) -->
+            <nav class="grid grid-cols-2 gap-4 md:gap-6 mt-10">
+                <!-- [차병건T 프로필] - 글자색 text-gray-900 -->
+                <button onclick="showSection('profile')" class="menu-button pastel-1 w-full text-gray-900 font-bold py-3 px-5 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    [차병건T 프로필]
+                </button>
+                <!-- [Chemy CHA 수능 수업 안내] - 글자색 text-gray-900 -->
+                <button onclick="showSection('class-info')" class="menu-button pastel-2 w-full text-gray-900 font-bold py-3 px-5 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    [Chemy CHA 수능 수업 안내]
+                </button>
+                <!-- [관리 SYSTEM] - 글자색 text-gray-900 -->
+                <button onclick="showSection('system')" class="menu-button pastel-3 w-full text-gray-900 font-bold py-3 px-5 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    [관리 SYSTEM]
+                </button>
+                <!-- [수업 소개 영상] - 글자색 text-gray-900 -->
+                <button onclick="showSection('video')" class="menu-button pastel-4 w-full text-gray-900 font-bold py-3 px-5 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    [수업 소개 영상]
+                </button>
+            </nav>
+
+        </main>
+    </div>
+
+    <!-- 자바스크립트 -->
+    <script>
+        // 현재 활성화된 섹션을 추적
+        let currentSection = 'home';
+
+        function showSection(sectionId) {
+            // 모든 섹션 숨기기
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 클릭한 섹션 또는 홈 섹션 보이기
+            const newSection = document.getElementById(sectionId);
+            if (newSection) {
+                newSection.style.display = 'block';
+                currentSection = sectionId;
+            }
+        }
+
+        // 페이지 로드 시 홈 섹션만 보이도록 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+    </script>
+
+</body>
+</html>
+
